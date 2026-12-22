@@ -1,0 +1,18 @@
+identifier: jc_esp32p4_m3_dev/esp32p4/hpcore
+name: Guition JC-ESP32P4-M3-DEV HP Core
+vendor: aderbtech
+type: mcu
+arch: riscv
+toolchain:
+  - zephyr
+supported:
+  - gpio
+  - uart
+  - watchdog
+  - entropy
+  - hwinfo
+testing:
+  ignore_tags:
+    - net
+    - bluetooth
+    - wifi

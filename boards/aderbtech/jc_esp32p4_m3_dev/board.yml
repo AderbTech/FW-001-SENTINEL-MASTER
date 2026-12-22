@@ -1,0 +1,6 @@
+board:
+  name: jc_esp32p4_m3_dev
+  full_name: Guition JC-ESP32P4-M3-DEV
+  vendor: aderbtech
+  socs:
+    - name: esp32p4

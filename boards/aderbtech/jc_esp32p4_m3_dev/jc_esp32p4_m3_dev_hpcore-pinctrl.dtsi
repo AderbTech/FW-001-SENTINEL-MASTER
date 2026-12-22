@@ -1,0 +1,35 @@
+/*
+ * Guition JC-ESP32P4-M3-DEV pinmux (SEN-DKS-001 board layer).
+ *
+ * RS-485 (on-board MAX485 / UART1): TX GPIO26, RX GPIO27
+ * CH340 UART0 (optional console): TX GPIO37, RX GPIO38
+ * USB-Serial/JTAG console uses dedicated USB pins (chosen in DTS).
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <zephyr/dt-bindings/pinctrl/esp32p4-pinctrl.h>
+
+&pinctrl {
+	uart0_default: uart0_default {
+		group1 {
+			pinmux = <UART0_TX_GPIO37>;
+			output-high;
+		};
+		group2 {
+			pinmux = <UART0_RX_GPIO38>;
+			bias-pull-up;
+		};
+	};
+
+	uart1_combus: uart1_combus {
+		group1 {
+			pinmux = <UART1_TX_GPIO26>;
+			output-high;
+		};
+		group2 {
+			pinmux = <UART1_RX_GPIO27>;
+			bias-pull-up;
+		};
+	};
+};

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+
+mainmenu "Sentinel Master"
+
+source "Kconfig.zephyr"
+
+config SENTINEL_MASTER
+	bool
+	default y
+	help
+	  Sentinel COMBUS master bench firmware (FW-001).

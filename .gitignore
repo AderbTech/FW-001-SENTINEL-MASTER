@@ -1,0 +1,26 @@
+# Build trees
+build/
+build-jc/
+build-p4/
+tests/build/
+**/build*/
+
+# West / Zephyr workspace clones (created beside or under this repo)
+zephyr/
+modules/
+bootloader/
+tools/
+.west/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Captured logs / binaries
+*.elf
+*.bin
+*.hex
+*.map
+*.log

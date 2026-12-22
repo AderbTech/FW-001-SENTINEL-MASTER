@@ -1,0 +1,9 @@
+/*
+ * Application-level overlay applied on top of the selected board.
+ * Keep pin remaps here only when experimenting; prefer board DTS for
+ * the Guition kit defaults (SEN-DKS-001).
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+/* Intentionally empty — jc_esp32p4_m3_dev board DTS carries the pin map. */
