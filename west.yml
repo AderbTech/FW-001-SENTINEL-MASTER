@@ -1,0 +1,36 @@
+# West manifest for FW-001 Sentinel Master (application as west workspace root).
+# SPDX-License-Identifier: MIT
+#
+#   west init -l .
+#   west update
+#   west zephyr-export
+#   west packages pip --install
+#
+#   west build -b jc_esp32p4_m3_dev/esp32p4/hpcore -p always
+#
+# Fallback (stock Espressif EV board + Guition pin overlay):
+#   west build -b esp32p4_function_ev_board/esp32p4/hpcore -- \
+#     -DEXTRA_DTC_OVERLAY_FILE=boards/esp32p4_function_ev_board.overlay
+
+manifest:
+  self:
+    path: .
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: main
+      import:
+        name-allowlist:
+          - cmsis_6
+          - cmsis
+          - hal_espressif
+          - mbedtls
+          - mcuboot
+          - net-tools
+          - segger
+          - zcbor

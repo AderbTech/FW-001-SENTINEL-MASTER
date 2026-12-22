@@ -1,0 +1,163 @@
+/*
+ * Guition JC-ESP32P4-M3-DEV — ESP32-P4 HP core board definition.
+ *
+ * SoC support comes from Zephyr's esp32p4 dtsi. Hardware/pin assignments
+ * stay in this board layer so migration to ESP32-S31 / SH001 is a new
+ * overlay only (SEN-DKS-001).
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+/dts-v1/;
+
+#include <espressif/esp32p4/esp32p4.dtsi>
+#include "jc_esp32p4_m3_dev_hpcore-pinctrl.dtsi"
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <espressif/partitions_0x2000_default_16M.dtsi>
+
+/ {
+	model = "Guition JC-ESP32P4-M3-DEV HP Core";
+	compatible = "guition,jc-esp32p4-m3-dev", "espressif,esp32p4";
+
+	chosen {
+		zephyr,sram = &sramhp;
+		zephyr,console = &usb_serial;
+		zephyr,shell-uart = &usb_serial;
+		zephyr,flash = &flash0;
+		zephyr,code-partition = &slot0_partition;
+		sentinel,combus-uart = &uart1;
+	};
+
+	aliases {
+		led0 = &heartbeat_led;
+		sw0 = &boot_button;
+		watchdog0 = &wdt0;
+		combus-uart = &uart1;
+		combus-de = &combus_de_gpio;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+		/* Board has no user LED — wire an external LED to JP1 GPIO1. */
+		heartbeat_led: led_0 {
+			gpios = <&gpio0 1 GPIO_ACTIVE_HIGH>;
+			label = "Heartbeat";
+		};
+	};
+
+	gpio_keys {
+		compatible = "gpio-keys";
+		boot_button: button {
+			label = "Boot Button";
+			/* SW1 BOOTMODE = GPIO35 (gpio1 pin 3) */
+			gpios = <&gpio1 3 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			zephyr,code = <INPUT_KEY_0>;
+		};
+	};
+
+	/*
+	 * Optional DE/RE for an external RS-485 transceiver on JP1 GPIO2.
+	 * On-board MAX485 already auto-generates DE/RE in hardware — this
+	 * GPIO is still declared so the portable driver path matches SH001.
+	 */
+	combus_pins {
+		compatible = "gpio-leds";
+		combus_de_gpio: combus_de {
+			gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+			label = "COMBUS DE/RE";
+		};
+	};
+};
+
+&flash0 {
+	reg = <0x0 DT_SIZE_M(16)>;
+	ranges = <0x0 0x0 DT_SIZE_M(16)>;
+};
+
+/* JC-ESP32P4-M3 module: 32 MB in-package PSRAM */
+&psram0 {
+	size = <DT_SIZE_M(32)>;
+};
+
+/*
+ * Guition modules shipping today are typically pre-v3 (v1.3) silicon:
+ * valid HP clocks are 90 / 180 / 360 MHz.
+ */
+&cpu0 {
+	clock-frequency = <DT_FREQ_M(360)>;
+};
+
+&cpu1 {
+	clock-frequency = <DT_FREQ_M(360)>;
+};
+
+&uart0 {
+	current-speed = <115200>;
+	pinctrl-0 = <&uart0_default>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&uart1 {
+	current-speed = <38400>;
+	pinctrl-0 = <&uart1_combus>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&usb_serial {
+	status = "okay";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&trng0 {
+	status = "okay";
+};
+
+&wdt0 {
+	status = "okay";
+};
+
+&dma {
+	status = "okay";
+};
+
+&dma_axi {
+	status = "okay";
+};
+
+&ldo {
+	status = "okay";
+
+	ldo1@1 {
+		regulator-init-microvolt = <3300000>;
+		regulator-boot-on;
+		regulator-always-on;
+	};
+
+	ldo2@2 {
+		regulator-init-microvolt = <1800000>;
+		regulator-boot-on;
+		regulator-always-on;
+	};
+
+	ldo3@3 {
+		regulator-init-microvolt = <2500000>;
+		regulator-boot-on;
+		regulator-always-on;
+	};
+
+	ldo4@4 {
+		regulator-init-microvolt = <3300000>;
+		regulator-boot-on;
+		regulator-always-on;
+	};
+};

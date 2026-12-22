@@ -1,0 +1,12 @@
+# Copyright (c) 2026 AderbTech
+# SPDX-License-Identifier: MIT
+
+config BOARD_JC_ESP32P4_M3_DEV_DE_GPIO
+	bool "Drive RS-485 DE/RE from a GPIO"
+	default y
+	help
+	  The JC-ESP32P4-M3-DEV on-board MAX485 generates DE/RE in hardware
+	  from the UART TX line. Keep this enabled so an external RS-485
+	  transceiver on the free GPIO header still works, and so SH001 /
+	  ESP32-S31 overlays can reuse the same driver path. Remap the pin
+	  in the board DTS / app overlay (default GPIO2).
